@@ -26,6 +26,7 @@ model Contact {
 
   lists       ContactList[]
   emails      Email[]
+  aiOutput    AiOutput?
 
   @@index([email])
   @@index([status])
@@ -182,4 +183,45 @@ enum EmailStatus {
   BOUNCED
   FAILED
   REPLIED
+}
+
+model AiOutput {
+  id             String   @id @default(cuid())
+  contactId      String   @unique
+  researchBrief  String?
+  draftEmail     String?
+  subjectLine    String?
+  qualification  Qualification @default(UNQUALIFIED)
+  isSkip         Boolean  @default(false)
+  inputTokens    Int      @default(0)
+  outputTokens   Int      @default(0)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  contact        Contact  @relation(fields: [contactId], references: [id], onDelete: Cascade)
+
+  @@index([contactId])
+  @@index([qualification])
+  @@index([createdAt])
+}
+
+enum Qualification {
+  DECISION_MAKER
+  GATEKEEPER
+  UNLIKELY_TARGET
+  UNQUALIFIED
+}
+
+model SenderConfig {
+  id               String   @id @default(cuid())
+  firstName        String
+  lastName         String?
+  companyName      String
+  valueProposition String?
+  painPoints       String?
+  isDefault        Boolean  @default(false)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  @@index([isDefault])
 }

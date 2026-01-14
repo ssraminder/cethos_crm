@@ -9,6 +9,7 @@
     "build": "echo 'No build step required for Node.js'"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^0.32.1",
     "@cethos/database": "*",
     "@cethos/shared": "*",
     "@hono/node-server": "^1.13.1",

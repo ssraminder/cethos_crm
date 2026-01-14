@@ -10,6 +10,7 @@ const contactsRoutes = require('./routes/contacts');
 const listsRoutes = require('./routes/lists');
 const templatesRoutes = require('./routes/templates');
 const domainsRoutes = require('./routes/domains');
+const aiRoutes = require('./routes/ai.routes');
 
 const app = new Hono();
 
@@ -27,18 +28,20 @@ app.route('/api/contacts', contactsRoutes);
 app.route('/api/lists', listsRoutes);
 app.route('/api/templates', templatesRoutes);
 app.route('/api/domains', domainsRoutes);
+app.route('/api/ai', aiRoutes);
 
 // Root route
 app.get('/', (c) => {
   return c.json({
     name: 'Cethos Outreach API',
-    version: '1.0.0',
+    version: '2.0.0',
     endpoints: {
       health: '/api/health',
       contacts: '/api/contacts',
       lists: '/api/lists',
       templates: '/api/templates',
       domains: '/api/domains',
+      ai: '/api/ai',
     },
   });
 });
