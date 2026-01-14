@@ -1,0 +1,29 @@
+{
+  "name": "cethos-outreach",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Email outreach application for Cethos",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace=apps/api",
+    "build": "npm run build --workspace=apps/api",
+    "start": "npm run start --workspace=apps/api",
+    "db:generate": "npm run generate --workspace=packages/database",
+    "db:push": "npm run push --workspace=packages/database",
+    "db:migrate": "npm run migrate --workspace=packages/database",
+    "db:studio": "npm run studio --workspace=packages/database"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "email",
+    "outreach",
+    "crm"
+  ],
+  "author": "Cethos",
+  "license": "PRIVATE"
+}

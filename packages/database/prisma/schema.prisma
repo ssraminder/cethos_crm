@@ -1,0 +1,185 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Contact {
+  id          String   @id @default(cuid())
+  email       String   @unique
+  firstName   String?
+  lastName    String?
+  company     String?
+  title       String?
+  phone       String?
+  linkedinUrl String?
+  website     String?
+  notes       String?
+  tags        String[] @default([])
+  customFields Json?
+  status      ContactStatus @default(ACTIVE)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  lists       ContactList[]
+  emails      Email[]
+
+  @@index([email])
+  @@index([status])
+  @@index([createdAt])
+}
+
+enum ContactStatus {
+  ACTIVE
+  UNSUBSCRIBED
+  BOUNCED
+  COMPLAINED
+}
+
+model List {
+  id          String   @id @default(cuid())
+  name        String
+  description String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  contacts    ContactList[]
+  campaigns   Campaign[]
+
+  @@index([name])
+}
+
+model ContactList {
+  id        String   @id @default(cuid())
+  contactId String
+  listId    String
+  addedAt   DateTime @default(now())
+
+  contact   Contact  @relation(fields: [contactId], references: [id], onDelete: Cascade)
+  list      List     @relation(fields: [listId], references: [id], onDelete: Cascade)
+
+  @@unique([contactId, listId])
+  @@index([contactId])
+  @@index([listId])
+}
+
+model Template {
+  id          String   @id @default(cuid())
+  name        String
+  subject     String
+  body        String
+  variables   String[] @default([])
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  campaigns   Campaign[]
+  emails      Email[]
+
+  @@index([name])
+  @@index([isActive])
+}
+
+model Domain {
+  id          String   @id @default(cuid())
+  domain      String   @unique
+  senderEmail String
+  senderName  String
+  dailyLimit  Int      @default(50)
+  sentToday   Int      @default(0)
+  lastResetAt DateTime @default(now())
+  isActive    Boolean  @default(true)
+  isWarmed    Boolean  @default(false)
+  isVerified  Boolean  @default(false)
+  dkimKey     String?
+  spfRecord   String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  campaigns   Campaign[]
+  emails      Email[]
+
+  @@index([domain])
+  @@index([isActive])
+}
+
+model Campaign {
+  id          String   @id @default(cuid())
+  name        String
+  status      CampaignStatus @default(DRAFT)
+  listId      String?
+  templateId  String?
+  domainId    String?
+  scheduledAt DateTime?
+  startedAt   DateTime?
+  completedAt DateTime?
+  totalEmails Int      @default(0)
+  sentCount   Int      @default(0)
+  openCount   Int      @default(0)
+  clickCount  Int      @default(0)
+  bounceCount Int      @default(0)
+  replyCount  Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  list        List?     @relation(fields: [listId], references: [id])
+  template    Template? @relation(fields: [templateId], references: [id])
+  domain      Domain?   @relation(fields: [domainId], references: [id])
+  emails      Email[]
+
+  @@index([status])
+  @@index([listId])
+}
+
+enum CampaignStatus {
+  DRAFT
+  SCHEDULED
+  RUNNING
+  PAUSED
+  COMPLETED
+  CANCELLED
+}
+
+model Email {
+  id          String   @id @default(cuid())
+  contactId   String
+  templateId  String?
+  domainId    String?
+  campaignId  String?
+  subject     String
+  body        String
+  status      EmailStatus @default(PENDING)
+  sentAt      DateTime?
+  openedAt    DateTime?
+  clickedAt   DateTime?
+  bouncedAt   DateTime?
+  repliedAt   DateTime?
+  errorMessage String?
+  messageId   String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  contact     Contact   @relation(fields: [contactId], references: [id], onDelete: Cascade)
+  template    Template? @relation(fields: [templateId], references: [id])
+  domain      Domain?   @relation(fields: [domainId], references: [id])
+  campaign    Campaign? @relation(fields: [campaignId], references: [id])
+
+  @@index([contactId])
+  @@index([status])
+  @@index([sentAt])
+  @@index([campaignId])
+}
+
+enum EmailStatus {
+  PENDING
+  SENT
+  DELIVERED
+  OPENED
+  CLICKED
+  BOUNCED
+  FAILED
+  REPLIED
+}
