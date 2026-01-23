@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Cognitive Debriefing Services | Cethos',
     description: 'ISPOR-compliant cognitive debriefing with 1,000+ trained moderators in 150+ languages.',
-    url: 'https://cethos.com/services/life-sciences/cognitive-debriefing',
+    url: 'https://cethos.com/services/lifesciences/cognitive-debriefing',
     siteName: 'Cethos Solutions Inc.',
     locale: 'en_US',
     type: 'website',
@@ -41,7 +41,7 @@ export const metadata: Metadata = {
     description: 'ISPOR-compliant cognitive debriefing with 1,000+ trained moderators in 150+ languages.',
   },
   alternates: {
-    canonical: 'https://cethos.com/services/life-sciences/cognitive-debriefing',
+    canonical: 'https://cethos.com/services/lifesciences/cognitive-debriefing',
   },
   robots: {
     index: true,
@@ -55,7 +55,7 @@ const structuredData = {
   "@graph": [
     {
       "@type": "Service",
-      "@id": "https://cethos.com/services/life-sciences/cognitive-debriefing#service",
+      "@id": "https://cethos.com/services/lifesciences/cognitive-debriefing#service",
       "name": "Cognitive Debriefing Services",
       "description": "ISPOR-compliant cognitive debriefing services for linguistic validation of clinical outcome assessments. Patient interviews conducted by trained moderators in 150+ languages.",
       "provider": {
@@ -115,13 +115,13 @@ const structuredData = {
           "@type": "ListItem",
           "position": 3,
           "name": "Life Sciences",
-          "item": "https://cethos.com/services/life-sciences"
+          "item": "https://cethos.com/services/lifesciences"
         },
         {
           "@type": "ListItem",
           "position": 4,
           "name": "Cognitive Debriefing",
-          "item": "https://cethos.com/services/life-sciences/cognitive-debriefing"
+          "item": "https://cethos.com/services/lifesciences/cognitive-debriefing"
         }
       ]
     },
@@ -190,7 +190,7 @@ export default function CognitiveDebriefingPage() {
             <li className="text-gray-400">/</li>
             <li><Link href="/services" className="text-gray-500 hover:text-teal-600">Services</Link></li>
             <li className="text-gray-400">/</li>
-            <li><Link href="/services/life-sciences" className="text-gray-500 hover:text-teal-600">Life Sciences</Link></li>
+            <li><Link href="/services/lifesciences" className="text-gray-500 hover:text-teal-600">Life Sciences</Link></li>
             <li className="text-gray-400">/</li>
             <li className="text-gray-900 font-medium">Cognitive Debriefing</li>
           </ol>

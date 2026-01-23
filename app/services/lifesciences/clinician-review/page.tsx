@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Clinician Review Services | Cethos',
     description: 'Expert medical review by 300+ board-certified physicians and healthcare professionals.',
-    url: 'https://cethos.com/services/life-sciences/clinician-review',
+    url: 'https://cethos.com/services/lifesciences/clinician-review',
     siteName: 'Cethos Solutions Inc.',
     locale: 'en_US',
     type: 'website',
@@ -41,7 +41,7 @@ export const metadata: Metadata = {
     description: 'Expert medical review by 300+ board-certified physicians and healthcare professionals.',
   },
   alternates: {
-    canonical: 'https://cethos.com/services/life-sciences/clinician-review',
+    canonical: 'https://cethos.com/services/lifesciences/clinician-review',
   },
   robots: {
     index: true,
@@ -55,7 +55,7 @@ const structuredData = {
   "@graph": [
     {
       "@type": "Service",
-      "@id": "https://cethos.com/services/life-sciences/clinician-review#service",
+      "@id": "https://cethos.com/services/lifesciences/clinician-review#service",
       "name": "Clinician Review Services",
       "description": "Expert medical review by board-certified physicians, PharmDs, and specialist nurses to ensure clinical accuracy of translated documents.",
       "provider": {
@@ -88,13 +88,13 @@ const structuredData = {
           "@type": "ListItem",
           "position": 3,
           "name": "Life Sciences",
-          "item": "https://cethos.com/services/life-sciences"
+          "item": "https://cethos.com/services/lifesciences"
         },
         {
           "@type": "ListItem",
           "position": 4,
           "name": "Clinician Review",
-          "item": "https://cethos.com/services/life-sciences/clinician-review"
+          "item": "https://cethos.com/services/lifesciences/clinician-review"
         }
       ]
     },
@@ -163,7 +163,7 @@ export default function ClinicianReviewPage() {
             <li className="text-gray-400">/</li>
             <li><Link href="/services" className="text-gray-500 hover:text-teal-600">Services</Link></li>
             <li className="text-gray-400">/</li>
-            <li><Link href="/services/life-sciences" className="text-gray-500 hover:text-teal-600">Life Sciences</Link></li>
+            <li><Link href="/services/lifesciences" className="text-gray-500 hover:text-teal-600">Life Sciences</Link></li>
             <li className="text-gray-400">/</li>
             <li className="text-gray-900 font-medium">Clinician Review</li>
           </ol>
