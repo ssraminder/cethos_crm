@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --foreground-rgb: 31, 41, 55;
+  --background-start-rgb: 255, 255, 255;
+  --background-end-rgb: 249, 250, 251;
+}
+
+body {
+  color: rgb(var(--foreground-rgb));
+  background: linear-gradient(
+      to bottom,
+      transparent,
+      rgb(var(--background-end-rgb))
+    )
+    rgb(var(--background-start-rgb));
+}
+
+/* Form input focus styles */
+input:focus,
+select:focus,
+textarea:focus {
+  @apply outline-none ring-2 ring-teal-500 border-teal-500;
+}
+
+/* Details/summary FAQ styles */
+details summary::-webkit-details-marker {
+  display: none;
+}
+
+details summary {
+  list-style: none;
+}
+
+details summary::after {
+  content: '+';
+  float: right;
+  font-weight: bold;
+  color: #0d9488;
+}
+
+details[open] summary::after {
+  content: '-';
+}
+
+/* Smooth scroll */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Industry cards equal height */
+.industry-card {
+  @apply flex flex-col h-full min-h-[220px];
+}
+
+.industry-card-content {
+  @apply flex-grow;
+}
