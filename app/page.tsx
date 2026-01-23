@@ -28,17 +28,17 @@ const services = [
   {
     title: 'Cognitive Debriefing',
     description: 'ISPOR-compliant patient interviews for linguistic validation.',
-    href: '/services/life-sciences/cognitive-debriefing',
+    href: '/services/lifesciences/cognitive-debriefing',
   },
   {
     title: 'Clinician Review',
     description: 'Expert medical review by board-certified healthcare professionals.',
-    href: '/services/life-sciences/clinician-review',
+    href: '/services/lifesciences/clinician-review',
   },
   {
     title: 'Life Sciences Translation',
     description: 'Regulatory, clinical, and scientific document translation.',
-    href: '/services/life-sciences',
+    href: '/services/lifesciences',
   },
   {
     title: 'Certified Translation',
@@ -171,9 +171,9 @@ export default function Home() {
             <div>
               <h4 className="font-semibold mb-4">Services</h4>
               <ul className="space-y-2 text-sm text-gray-400">
-                <li><Link href="/services/life-sciences/cognitive-debriefing" className="hover:text-white">Cognitive Debriefing</Link></li>
-                <li><Link href="/services/life-sciences/clinician-review" className="hover:text-white">Clinician Review</Link></li>
-                <li><Link href="/services/life-sciences" className="hover:text-white">Life Sciences</Link></li>
+                <li><Link href="/services/lifesciences/cognitive-debriefing" className="hover:text-white">Cognitive Debriefing</Link></li>
+                <li><Link href="/services/lifesciences/clinician-review" className="hover:text-white">Clinician Review</Link></li>
+                <li><Link href="/services/lifesciences" className="hover:text-white">Life Sciences</Link></li>
               </ul>
             </div>
             <div>

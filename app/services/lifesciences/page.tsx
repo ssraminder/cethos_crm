@@ -13,28 +13,28 @@ const services = [
     title: 'Cognitive Debriefing',
     description:
       'ISPOR-compliant patient interviews to validate translated clinical outcome assessments across 150+ languages.',
-    href: '/services/life-sciences/cognitive-debriefing',
+    href: '/services/lifesciences/cognitive-debriefing',
     features: ['5-8 participants per language', 'Video/phone/in-person', 'Specialized populations'],
   },
   {
     title: 'Clinician Review',
     description:
       'Expert medical review by board-certified physicians and healthcare professionals to ensure clinical accuracy.',
-    href: '/services/life-sciences/clinician-review',
+    href: '/services/lifesciences/clinician-review',
     features: ['300+ medical professionals', '25+ therapeutic areas', '48-hour turnaround'],
   },
   {
     title: 'Linguistic Validation',
     description:
       'Full linguistic validation services following ISPOR guidelines for PRO, ClinRO, and ObsRO instruments.',
-    href: '/services/life-sciences/linguistic-validation',
+    href: '/services/lifesciences/linguistic-validation',
     features: ['Forward/back translation', 'Reconciliation', 'Proofreading'],
   },
   {
     title: 'Regulatory Translation',
     description:
       'Translation of regulatory documents including IND/NDA submissions, clinical study reports, and labeling.',
-    href: '/services/life-sciences/regulatory',
+    href: '/services/lifesciences/regulatory',
     features: ['FDA/EMA compliant', 'CTD format', 'eCTD ready'],
   },
 ]
